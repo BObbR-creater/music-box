@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Музыкальная шкатулка для тебя ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Мягкие облака на фоне -->
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Слой для вылетающих сердечек/звёздочек -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Кнопка музыки -->
+  <button class="music-btn" id="musicBtn" aria-label="Включить или выключить музыку">
+    <span class="music-icon" id="musicIcon">🎵</span>
+    <span class="music-label" id="musicLabel">Музыка</span>
+  </button>
+
+  <!-- Основная сцена -->
+  <main class="stage" id="stage">
+
+    <header class="intro" id="intro">
+      <h1 class="title">Для тебя</h1>
+      <p class="subtitle" id="subtitle">Нажми на шкатулку, чтобы открыть ✨</p>
+    </header>
+
+    <!-- Сцена со шкатулкой -->
+    <div class="box-scene" id="boxScene">
+      <div class="music-box" id="musicBox" role="button" tabindex="0" aria-label="Открыть музыкальную шкатулку">
+        <!-- Свечение внутри -->
+        <div class="box-glow"></div>
+
+        <!-- Крышка -->
+        <div class="box-lid">
+          <div class="lid-top"></div>
+          <div class="lid-bow">🎀</div>
+        </div>
+
+        <!-- Основание -->
+        <div class="box-body">
+          <div class="box-ribbon"></div>
+          <div class="box-heart">♡</div>
+          <div class="box-front-panel">
+            <span class="panel-dots">✦ ✦ ✦</span>
+          </div>
+        </div>
+
+        <!-- Заводной ключик сбоку -->
+        <div class="box-key" id="boxKey" aria-hidden="true">
+          <div class="key-rod"></div>
+          <div class="key-handle">♡</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Веер с полароидами -->
+    <section class="cards-area" id="cardsArea" aria-label="Наши фотографии">
+      <div class="deck" id="deck"></div>
+
+      <div class="deck-controls" id="deckControls">
+        <button class="nav-btn" id="prevBtn" aria-label="Предыдущее фото">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" id="nextBtn" aria-label="Следующее фото">›</button>
+      </div>
+
+      <p class="tap-hint" id="tapHint">листай или тапай по фото, чтобы перевернуть 💌</p>
+    </section>
+
+  </main>
+
+  <!-- Твоя музыка (если файла нет — включится встроенная мелодия шкатулки) -->
+  <audio id="bgAudio" src="audio/music.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
