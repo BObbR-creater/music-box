@@ -314,14 +314,25 @@ function startMusic() {
   musicIcon.textContent = '🎶';
   musicLabel.textContent = 'Играет';
 
-  if (audioAvailable) {
-    bgAudio.volume = 0.85;
-    bgAudio.play().catch(() => {
-      // если не удалось — включаем мелодию шкатулки
-      audioAvailable = false;
-      startSynthMelody();
-    });
+  bgAudio.volume = 0.85;
+  bgAudio.currentTime = bgAudio.currentTime || 0;
+
+  const playPromise = bgAudio.play();
+
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        // MP3 успешно заиграло
+        audioAvailable = true;
+        stopSynthMelody();
+      })
+      .catch(() => {
+        // Если mp3 не нашлось или браузер заблокировал — играем мелодию шкатулки
+        audioAvailable = false;
+        startSynthMelody();
+      });
   } else {
+    // старые браузеры
     startSynthMelody();
   }
 }
